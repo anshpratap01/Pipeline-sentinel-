@@ -155,21 +155,21 @@ export default function DashboardPage() {
     );
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-gray-900 text-white p-4 sm:p-8">
       {selectedAnalysis && <AnalysisModal analysis={selectedAnalysis} onClose={() => setSelectedAnalysis(null)} />}
       
-      <header className="flex items-center justify-between mb-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <h1 className="text-3xl font-bold text-cyan-400">
           Dashboard
           {user?.demo && (
-            <span className="ml-3 align-middle rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+            <span className="ml-3 align-middle whitespace-nowrap rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
               Demo data
             </span>
           )}
         </h1>
         {user && (
           <div className="flex items-center gap-4">
-            <span className="font-medium">{user.username}</span>
+            <span className="font-medium whitespace-nowrap">{user.username}</span>
             <img src={user.avatar_url} alt="User Avatar" className="w-10 h-10 rounded-full" />
             <a href="/api/auth/logout" className="text-sm text-gray-400 hover:text-white">
               Log out
