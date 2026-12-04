@@ -25,7 +25,7 @@ app.use(cors({
 }));
 app.use(cookieParser());
 app.use(session({
-  secret: process.env.SESSION_SECRET,
+  secret: process.env.SESSION_SECRET || 'dev-only-insecure-session-secret',
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -40,11 +40,99 @@ const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash"});
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const model = GEMINI_API_KEY
+  ? new GoogleGenerativeAI(GEMINI_API_KEY).getGenerativeModel({ model: GEMINI_MODEL })
+  : null;
+if (!GEMINI_API_KEY) console.warn('WARN: GEMINI_API_KEY not set - failed-build AI analysis is disabled.');
+if (!GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET) console.warn('WARN: GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET not set - GitHub login will not work until you add them to backend/.env.');
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    githubOAuthConfigured: Boolean(GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET),
+    geminiConfigured: Boolean(GEMINI_API_KEY),
+    patConfigured: Boolean(process.env.GITHUB_PERSONAL_ACCESS_TOKEN),
+  });
+});
+
+// ========= DEMO MODE (works without GitHub / Gemini keys) =========
+const DEMO_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#0891b2"/><text x="20" y="26" font-size="16" text-anchor="middle" fill="white" font-family="sans-serif">D</text></svg>'
+);
+const DEMO_REPOS = [
+  { id: 900001, name: 'payments-api', full_name: 'demo-org/payments-api', private: false, html_url: '#', description: 'Demo repository' },
+  { id: 900002, name: 'web-dashboard', full_name: 'demo-org/web-dashboard', private: false, html_url: '#', description: 'Demo repository' },
+];
+const DEMO_PRS = [
+  { repoId: 900001, prNumber: 42, prTitle: 'Refactor payment retry logic', lines_added: 640, lines_deleted: 120, files_changed: 18, commits: 9, comments: 6 },
+  { repoId: 900001, prNumber: 43, prTitle: 'Fix typo in README', lines_added: 2, lines_deleted: 1, files_changed: 1, commits: 1, comments: 0 },
+  { repoId: 900002, prNumber: 17, prTitle: 'Upgrade charting library', lines_added: 210, lines_deleted: 180, files_changed: 7, commits: 3, comments: 2 },
+];
+const DEMO_ANALYSES = [
+  {
+    repoId: 900001, repoFullName: 'demo-org/payments-api', githubRunId: 7781234501,
+    conclusion: 'The test job failed because jest could not resolve the module "../utils/currency". The file was renamed to currencyUtils.ts in this commit but one import was not updated.',
+    suggestion: 'Update the import in src/services/refund.ts to "../utils/currencyUtils", or add a re-export in utils/currency.ts. Run npm test locally before pushing.',
+    rawLog: "Run npm test\n> payments-api@1.4.0 test\n> jest\n\nFAIL src/services/refund.test.ts\n  Test suite failed to run\n\n    Cannot find module '../utils/currency' from 'src/services/refund.ts'\n\nTest Suites: 1 failed, 23 passed, 24 total\nError: Process completed with exit code 1.",
+  },
+  {
+    repoId: 900002, repoFullName: 'demo-org/web-dashboard', githubRunId: 7781299902,
+    conclusion: 'The build step ran out of memory while type-checking (JavaScript heap out of memory).',
+    suggestion: 'Set NODE_OPTIONS=--max-old-space-size=4096 in the workflow env, or enable "incremental" in tsconfig to reduce memory use.',
+    rawLog: "Run npm run build\n> next build\n\nCreating an optimized production build ...\n<--- Last few GCs --->\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\nError: Process completed with exit code 134.",
+  },
+];
+let demoSeeded = false;
+
+async function seedDemoData() {
+  if (demoSeeded) return;
+  demoSeeded = true;
+  for (const a of DEMO_ANALYSES) {
+    analysesDB.push({ id: analysesDB.length + 1, status: 'failure', createdAt: new Date().toISOString(), ...a });
+  }
+  for (const pr of DEMO_PRS) {
+    let riskScore;
+    try {
+      // Use the real ML prediction service for the risk score.
+      const r = await axios.post('http://localhost:5000/predict', {
+        lines_added: pr.lines_added, lines_deleted: pr.lines_deleted, files_changed: pr.files_changed,
+        commits: pr.commits, comments: pr.comments,
+      }, { timeout: 5000 });
+      riskScore = r.data.risk_score;
+    } catch (e) {
+      console.warn('Prediction service unavailable for demo seed; using a placeholder score.');
+      riskScore = Math.min(0.95, (pr.lines_added + pr.lines_deleted) / 1000);
+    }
+    predictionsDB.push({
+      id: predictionsDB.length + 1, repoId: pr.repoId, prId: pr.repoId * 1000 + pr.prNumber,
+      prNumber: pr.prNumber, prTitle: pr.prTitle, riskScore, status: 'Open', createdAt: new Date().toISOString(),
+    });
+  }
+}
+
+app.get('/api/auth/demo', async (req, res) => {
+  await seedDemoData();
+  req.session.demo = true;
+  req.session.user = { id: 0, username: 'demo-user', avatar_url: DEMO_AVATAR };
+  res.redirect('http://localhost:3000/dashboard');
+});
+
+app.get('/api/auth/logout', (req, res) => {
+  req.session.destroy(() => res.redirect('http://localhost:3000/'));
+});
 
 // ========= AUTHENTICATION ROUTES =========
 app.get('/api/auth/github', (req, res) => {
+  if (!GITHUB_CLIENT_ID) {
+    return res.status(500).send(
+      '<body style="font-family:sans-serif;background:#111827;color:#e5e7eb;padding:2rem">' +
+      '<h2>GitHub login is not configured yet</h2>' +
+      '<p>Add <code>GITHUB_CLIENT_ID</code> and <code>GITHUB_CLIENT_SECRET</code> to <code>backend/.env</code> and restart the backend.</p>' +
+      '<p><a style="color:#22d3ee" href="/api/auth/demo">Open the demo dashboard instead</a> &middot; ' +
+      '<a style="color:#22d3ee" href="http://localhost:3000/">Back to home</a></p></body>'
+    );
+  }
   const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&scope=read:user%20repo%20workflow`;
   res.redirect(githubAuthUrl);
 });
@@ -120,6 +208,7 @@ app.post('/api/webhooks/github', async (req, res) => {
                 ---
             `;
 
+            if (!model) throw new Error('GEMINI_API_KEY is not set; cannot analyze the failure log.');
             const result = await model.generateContent(prompt);
             const responseText = await result.response.text();
             const analysis = JSON.parse(responseText.replace(/```json|```/g, '').trim());
@@ -208,6 +297,7 @@ app.get('/api/user', isAuthenticated, (req, res) => {
 });
 
 app.get('/api/repos', isAuthenticated, async (req, res) => {
+    if (req.session.demo) return res.json(DEMO_REPOS);
     try {
         const reposResponse = await axios.get('https://api.github.com/user/repos?sort=updated&per_page=100', { headers: { 'Authorization': `token ${req.session.accessToken}` }});
         res.json(reposResponse.data);

@@ -39,7 +39,7 @@ interface Prediction {
 // ========= MODAL COMPONENT =========
 const AnalysisModal = ({ analysis, onClose }: { analysis: Analysis; onClose: () => void; }) => {
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/75 flex justify-center items-center p-4 z-50">
       <div className="bg-gray-800 rounded-xl shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col">
         <header className="p-4 border-b border-gray-700 flex justify-between items-center">
           <h2 className="text-xl font-bold text-cyan-400">Analysis for Run #{analysis.githubRunId}</h2>
@@ -117,13 +117,13 @@ export default function DashboardPage() {
         const analysesRes = await fetch(`http://localhost:3001/api/analyses/${selectedRepo.id}`, { credentials: 'include' });
         if (!analysesRes.ok) throw new Error('Failed to fetch analyses.');
         const analysesData = await analysesRes.json();
-        setAnalyses(analysesData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
+        setAnalyses(analysesData.sort((a: Analysis, b: Analysis) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
 
         // Fetch Predictions
         const predictionsRes = await fetch(`http://localhost:3001/api/predictions/${selectedRepo.id}`, { credentials: 'include' });
         if (!predictionsRes.ok) throw new Error('Failed to fetch predictions.');
         const predictionsData = await predictionsRes.json();
-        setPredictions(predictionsData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
+        setPredictions(predictionsData.sort((a: Prediction, b: Prediction) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
 
       } catch (err: any) {
         console.error("Repo data fetch error:", err);

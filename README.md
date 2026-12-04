@@ -1,150 +1,256 @@
-# Pipeline Sentinel 🛡️
+<div align="center">
 
-**Intelligent CI/CD analysis and failure prediction before you merge.**
+# 🛡️ Pipeline Sentinel
 
----
+### Intelligent CI/CD failure analysis and prediction
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Know why a build failed in seconds, and which pull requests are likely to fail before you merge them.**
 
+[![CI](https://github.com/anshpratap01/Pipeline-sentinel-/actions/workflows/ci.yml/badge.svg)](https://github.com/anshpratap01/Pipeline-sentinel-/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random_Forest-F7931E?logo=scikitlearn&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_Gemini-AI-8E75B9?logo=googlegemini&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-![Dashboard Screenshot](./dashboard.png)
+[Features](#-features) •
+[Architecture](#-architecture) •
+[Quick start](#-quick-start) •
+[Configuration](#-configuration) •
+[API](#-api-reference) •
+[ML model](#-the-prediction-model) •
+[Roadmap](#-roadmap)
 
-Pipeline Sentinel is a web-based tool that integrates with your GitHub repositories to bring intelligence to your CI/CD pipelines. It moves you from a reactive to a proactive workflow by automating error analysis and predicting high-risk changes.
+<img src="docs/images/dashboard.png" alt="Pipeline Sentinel dashboard" width="90%" />
 
-### **What it does**
-
-This tool is designed to solve two of the most frustrating problems in modern software development:
-
-1.  **Automated Root Cause Analysis:** When a build fails, instead of digging through thousands of lines of logs, Pipeline Sentinel uses an AI to analyze the failure and provides a concise, human-readable summary of the root cause and a suggested fix.
-2.  **Proactive Failure Prediction:** Before you even merge, Pipeline Sentinel analyzes new Pull Requests and generates a "risk score," predicting the likelihood that the changes will cause a CI/CD failure. This acts as an early warning system, helping your team catch potential issues before they block the main branch.
-
- 
-![Dashboard Screenshot](./result.png)
----
-
-### **How It Works**
-
-Pipeline Sentinel uses a multi-service architecture and GitHub webhooks to provide real-time feedback.
-
-**1. AI Analysis Workflow (Reactive)**
-* A `workflow_run` event on GitHub triggers a webhook when a build fails.
-* Our Node.js backend receives the event and downloads the raw error log from the GitHub API.
-* The log is sent to the Google Gemini API for analysis.
-* The structured response (conclusion & suggestion) is saved and displayed on your dashboard.
-
-**2. Prediction Workflow (Proactive)**
-* A `pull_request` event triggers a webhook when a PR is opened or updated.
-* The Node.js backend extracts features from the PR (lines added, files changed, etc.).
-* These features are sent to a dedicated Python/Flask microservice.
-* The service uses a trained machine learning model to calculate a risk score.
-* The score is saved and displayed on your dashboard next to the open PR.
+</div>
 
 ---
 
-### **Technology Stack**
+## 📖 Overview
 
-| Role               | Technology                                                                                                                              |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend** | ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black) ![Next.js](https://img.shields.io/badge/-Next.js-000000?logo=next.js&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/-Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white) |
-| **Backend** | ![Node.js](https://img.shields.io/badge/-Node.js-339933?logo=node.js&logoColor=white) ![Express.js](https://img.shields.io/badge/-Express.js-000000?logo=express&logoColor=white) |
-| **Prediction Service** | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/-Flask-000000?logo=flask&logoColor=white) ![Scikit-learn](https://img.shields.io/badge/-Scikit--learn-F7931E?logo=scikit-learn&logoColor=white) |
-| **AI & APIs** | ![Google Gemini](https://img.shields.io/badge/-Google_Gemini-8E75B9?logo=google-gemini&logoColor=white) ![GitHub API](https://img.shields.io/badge/-GitHub_API-181717?logo=github&logoColor=white) |
-| **Deployment** | ![Vercel](https://img.shields.io/badge/-Vercel-000000?logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/-Render-46E3B7?logo=render&logoColor=white) |
+Broken builds cost teams hours: someone has to dig through thousands of log lines to find the one that matters, and risky changes get merged with no warning.
 
----
+**Pipeline Sentinel** connects to your GitHub repositories and handles both problems:
 
-### **Getting Started (Local Development)**
+| | Reactive: **AI root-cause analysis** | Proactive: **failure prediction** |
+|---|---|---|
+| **Trigger** | A GitHub Actions run fails | A pull request is opened or updated |
+| **What happens** | The failed job's log is fetched and sent to Google Gemini | PR features (lines added and deleted, files changed) go to an ML model |
+| **You get** | A plain-English root cause and a suggested fix | A failure-risk score shown next to the PR |
 
-To run this project on your local machine, you will need to run three services simultaneously.
+## ✨ Features
 
-**Prerequisites:**
-* Node.js (v18 or later)
-* Python (v3.9 or later)
-* An `ngrok` account for webhook tunneling.
+- 🔐 **Sign in with GitHub** (OAuth) and browse your repositories
+- 🤖 **AI log analysis** of failed workflow runs, with the root cause, a suggested fix and the raw log side by side
+- 📈 **Risk score for every open PR** from a trained Random Forest model, colour-coded green, amber or red
+- ⚡ **Real-time** via GitHub webhooks, so there is nothing to poll
+- 🧪 **Demo mode** to try the whole dashboard with sample data, no keys needed
+- 🧩 **Three independent services**: UI, API and ML can each be deployed and scaled separately
 
-**1. Clone the Repository**
+<div align="center">
+<img src="docs/images/result.png" alt="AI analysis of a failed build" width="90%" />
+</div>
+
+## 🏗 Architecture
+
+```mermaid
+flowchart LR
+    GH[(GitHub)] -- "workflow_run / pull_request webhooks" --> BE
+
+    subgraph Pipeline Sentinel
+        FE["Frontend<br/>Next.js + Tailwind<br/>:3000"]
+        BE["Backend API<br/>Node.js + Express<br/>:3001"]
+        ML["Prediction service<br/>Flask + scikit-learn<br/>:5000"]
+    end
+
+    FE -- "REST (session cookie)" --> BE
+    BE -- "PR features" --> ML
+    BE -- "failed job log" --> AI["Google Gemini"]
+    BE -- "OAuth, logs, PR details" --> GH
+```
+
+**Failed build:** webhook → backend downloads the failed job's log from the GitHub API → Gemini returns `{ conclusion, suggestion }` → saved and shown on the dashboard.
+
+**New PR:** webhook → backend fetches the full PR → `POST /predict` to the ML service → risk score saved and shown next to the PR.
+
+## 🧰 Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Node.js, Express 5, express-session, Axios |
+| ML service | Python 3.12, Flask, scikit-learn, pandas, XGBoost, imbalanced-learn |
+| AI | Google Gemini (`gemini-2.5-flash` by default) |
+| Integrations | GitHub OAuth, GitHub REST API, GitHub webhooks |
+| CI | GitHub Actions |
+
+## 🚀 Quick start
+
+### Prerequisites
+
+- **Node.js** 18 or later
+- **Python** 3.10 or later
+- *(Optional, for live webhooks)* [ngrok](https://ngrok.com/)
+
+### 1. Clone
+
 ```bash
-git clone [https://github.com/your-username/intelligent-ci-analyzer.git](https://github.com/your-username/intelligent-ci-analyzer.git)
-cd intelligent-ci-analyzer
+git clone https://github.com/anshpratap01/Pipeline-sentinel-.git
+cd Pipeline-sentinel-
 ```
 
-2. Configure Environment Variables
-You will need to create a .env file in the backend directory. See the Configuration section below for details.
+### 2. Start the prediction service (terminal 1)
 
-3. Run the Backend
-```
-# Terminal 1
-cd backend
-npm install
-node index.js
-```
-
-4. Run the Frontend
-
-```
-# Terminal 2
-cd frontend
-npm install
-npm run dev
-```
-
-5. Run the Prediction Service
-```
-# Terminal 3
+```bash
 cd prediction-service
 python -m venv venv
-# Activate the virtual environment (source venv/bin/activate or .\venv\Scripts\activate)
+# Windows: .\venv\Scripts\activate    macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
-python app.py
+python app.py                      # → http://localhost:5000
 ```
 
-6. Run ngrok
+### 3. Start the backend (terminal 2)
 
+```bash
+cd backend
+npm install
+cp .env.example .env               # Windows: copy .env.example .env
+node index.js                      # → http://localhost:3001
 ```
-# Terminal 4
+
+### 4. Start the frontend (terminal 3)
+
+```bash
+cd frontend
+npm install
+npm run dev                        # → http://localhost:3000
+```
+
+### 5. Open the app
+
+Go to **http://localhost:3000** and click:
+
+- **Try the demo** to explore the dashboard with sample repositories, PR risk scores from the real model, and example AI analyses, **with no keys required**, or
+- **Login with GitHub** once you have [configured OAuth](#-configuration).
+
+### 6. (Optional) Receive live webhooks
+
+```bash
 ngrok http 3001
 ```
 
-Use the forwarding URL provided by ngrok for your GitHub App and webhook configuration.
+In your GitHub repository go to **Settings → Webhooks → Add webhook**:
 
-# Configuration
-The backend requires a .env file (backend/.env) with the following keys:
+| Field | Value |
+|---|---|
+| Payload URL | `https://<your-ngrok-id>.ngrok-free.app/api/webhooks/github` |
+| Content type | `application/json` |
+| Events | **Workflow runs** and **Pull requests** |
+
+> 💡 The repo includes a manual **Test Failure Workflow** (`.github/workflows/test-failure.yml`). Run it from the Actions tab to generate a failed build and see the AI analysis appear.
+
+## ⚙️ Configuration
+
+Copy `backend/.env.example` to `backend/.env`. Every value is optional for demo mode.
+
+| Variable | Purpose |
+|---|---|
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth App ([create one](https://github.com/settings/developers)). Callback URL: `http://localhost:3001/api/auth/github/callback` |
+| `SESSION_SECRET` | Long random string used to sign session cookies |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/) key that enables AI root-cause analysis |
+| `GEMINI_MODEL` | *(optional)* Overrides the Gemini model; default `gemini-2.5-flash` |
+| `GITHUB_PERSONAL_ACCESS_TOKEN` | Classic PAT with `repo` and `workflow` scopes, used to read logs and PR details when webhooks arrive |
+| `PORT` | *(optional)* Backend port; default `3001` |
+
+Check what is configured at **http://localhost:3001/api/health**.
+
+## 🔌 API reference
+
+### Backend (`:3001`)
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/health` | – | Service status and which integrations are configured |
+| `GET` | `/api/auth/github` | – | Starts GitHub OAuth login |
+| `GET` | `/api/auth/github/callback` | – | OAuth callback |
+| `GET` | `/api/auth/demo` | – | Starts a demo session with sample data |
+| `GET` | `/api/auth/logout` | – | Ends the session |
+| `GET` | `/api/user` | ✅ | Current user |
+| `GET` | `/api/repos` | ✅ | User's repositories |
+| `GET` | `/api/analyses/:repoId` | ✅ | AI analyses of failed runs for a repo |
+| `GET` | `/api/predictions/:repoId` | ✅ | Risk predictions for open PRs |
+| `POST` | `/api/webhooks/github` | – | GitHub webhook receiver |
+
+### Prediction service (`:5000`)
+
+```http
+POST /predict
+Content-Type: application/json
+
+{ "lines_added": 120, "lines_deleted": 30, "files_changed": 5 }
+```
+
+```json
+{ "risk_score": 0.12 }
+```
+
+## 🧠 The prediction model
+
+- **Data:** pull requests from a large open-source project, collected through the GitHub API (`collect_data.py`) and labelled by their CI result
+- **Features:** `lines_added`, `lines_deleted`, `files_changed`, `commits`, `comments`, author association, plus the engineered `change_size` and `add_delete_ratio`
+- **Model:** Random Forest classifier; SMOTE balances the classes during training
+- **Decision threshold:** tuned to about **0.63** to favour recall on failures
+- **Retrain:** `python train_model.py` writes `risk_model.pkl` and `feature_columns.pkl`
+
+## 📁 Project structure
 
 ```
-# GitHub OAuth App credentials
-GITHUB_CLIENT_ID=YOUR_CLIENT_ID_HERE
-GITHUB_CLIENT_SECRET=YOUR_CLIENT_SECRET_HERE
-
-# A random string for signing session cookies
-SESSION_SECRET=a_very_long_and_random_string
-
-# Google AI Studio API Key for Gemini
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
-
-# GitHub Personal Access Token (classic) for webhook processing
-# Required scopes: 'repo', 'workflow'
-GITHUB_PERSONAL_ACCESS_TOKEN=ghp_YOUR_TOKEN_HERE
+Pipeline-sentinel-/
+├── backend/                 # Express API: OAuth, webhooks, Gemini, demo mode
+│   ├── index.js
+│   └── .env.example
+├── frontend/                # Next.js dashboard
+│   └── app/
+│       ├── page.tsx         # Landing page
+│       └── dashboard/       # Repos, PR risk, AI analyses
+├── prediction-service/      # Flask + scikit-learn risk model
+│   ├── app.py               # /predict endpoint
+│   ├── train_model.py       # Training pipeline
+│   ├── collect_data.py      # GitHub data collection
+│   └── *.pkl / *.csv        # Trained model and datasets
+├── docs/                    # Screenshots and setup notes
+└── .github/workflows/       # CI and demo failure workflow
 ```
 
+## 🗺 Roadmap
 
-# Future Work
-This project is a functional proof-of-concept with many opportunities for expansion:
+- [ ] Persistent storage (PostgreSQL) in place of the in-memory store
+- [ ] Richer model features: author history, code complexity, file churn
+- [ ] Post the risk score as a comment on the pull request
+- [ ] Webhook signature verification (`X-Hub-Signature-256`)
+- [ ] Docker Compose for one-command startup
+- [ ] GitLab, Bitbucket and CircleCI support
 
-[ ] Improve Prediction Model: Incorporate more sophisticated features like author history, code complexity, and file churn.
+## 🤝 Contributing
 
-[ ] Persistent Database: Replace the in-memory arrays with a PostgreSQL database.
+Contributions are welcome:
 
-[ ] IDE Integration: Develop a VS Code extension to show risk scores directly in the editor.
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "Add my feature"`
+4. Push and open a pull request
 
-[ ] Broader Platform Support: Add integration for GitLab, Bitbucket, and CircleCI.
+## 🙏 Acknowledgements
 
+Based on the original Pipeline Sentinel project by [amitesh3168](https://github.com/amitesh3168/Pipeline-Sentinel---Intelligent-CI-CD-Failure-Analysis-Prediction-).
 
-# Contributing
-Contributions are welcome! Please feel free to open an issue or submit a pull request.
+## 📄 License
 
-# License
-This project is licensed under the MIT License. See the LICENSE file for details.
- 
- 
---
+Released under the MIT License.
+
+<div align="center">
+<sub>Built with ☕ and a lot of red builds.</sub>
+</div>
