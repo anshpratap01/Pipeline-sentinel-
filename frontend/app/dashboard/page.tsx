@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 interface User {
   username: string;
   avatar_url: string;
+  demo?: boolean;
 }
 
 interface Repo {
@@ -18,7 +19,7 @@ interface Repo {
 }
 
 interface Analysis {
-  id: number;
+  id: string;
   repoFullName: string;
   githubRunId: number;
   status: string;
@@ -29,7 +30,7 @@ interface Analysis {
 }
 
 interface Prediction {
-  id: number;
+  id: string;
   prNumber: number;
   prTitle: string;
   riskScore: number;
@@ -89,12 +90,16 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        const userRes = await fetch('http://localhost:3001/api/user', { credentials: 'include' });
+        const userRes = await fetch('/api/user', { credentials: 'include' });
+        if (userRes.status === 401) {
+          window.location.href = '/';
+          return;
+        }
         if (!userRes.ok) throw new Error('Failed to fetch user. Please login again.');
         const userData = await userRes.json();
         setUser(userData);
 
-        const reposRes = await fetch('http://localhost:3001/api/repos', { credentials: 'include' });
+        const reposRes = await fetch('/api/repos', { credentials: 'include' });
         if (!reposRes.ok) throw new Error('Failed to fetch repositories.');
         const reposData = await reposRes.json();
         setRepos(reposData);
@@ -114,13 +119,13 @@ export default function DashboardPage() {
     const fetchRepoData = async () => {
       try {
         // Fetch Analyses
-        const analysesRes = await fetch(`http://localhost:3001/api/analyses/${selectedRepo.id}`, { credentials: 'include' });
+        const analysesRes = await fetch(`/api/analyses/${selectedRepo.id}`, { credentials: 'include' });
         if (!analysesRes.ok) throw new Error('Failed to fetch analyses.');
         const analysesData = await analysesRes.json();
         setAnalyses(analysesData.sort((a: Analysis, b: Analysis) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
 
         // Fetch Predictions
-        const predictionsRes = await fetch(`http://localhost:3001/api/predictions/${selectedRepo.id}`, { credentials: 'include' });
+        const predictionsRes = await fetch(`/api/predictions/${selectedRepo.id}`, { credentials: 'include' });
         if (!predictionsRes.ok) throw new Error('Failed to fetch predictions.');
         const predictionsData = await predictionsRes.json();
         setPredictions(predictionsData.sort((a: Prediction, b: Prediction) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
@@ -141,18 +146,34 @@ export default function DashboardPage() {
   };
 
   if (loading) return <div className="flex min-h-screen items-center justify-center bg-gray-900 text-white">Loading...</div>;
-  if (error) return <div className="flex min-h-screen items-center justify-center bg-gray-900 text-red-500">{error}</div>;
+  if (error)
+    return (
+      <div className="flex min-h-screen flex-col gap-4 items-center justify-center bg-gray-900 text-red-500">
+        <p>{error}</p>
+        <a href="/" className="text-cyan-400 hover:underline">Back to home</a>
+      </div>
+    );
 
   return (
     <div className="min-h-screen bg-gray-900 text-white p-8">
       {selectedAnalysis && <AnalysisModal analysis={selectedAnalysis} onClose={() => setSelectedAnalysis(null)} />}
       
       <header className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-cyan-400">Dashboard</h1>
+        <h1 className="text-3xl font-bold text-cyan-400">
+          Dashboard
+          {user?.demo && (
+            <span className="ml-3 align-middle rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+              Demo data
+            </span>
+          )}
+        </h1>
         {user && (
           <div className="flex items-center gap-4">
             <span className="font-medium">{user.username}</span>
             <img src={user.avatar_url} alt="User Avatar" className="w-10 h-10 rounded-full" />
+            <a href="/api/auth/logout" className="text-sm text-gray-400 hover:text-white">
+              Log out
+            </a>
           </div>
         )}
       </header>
