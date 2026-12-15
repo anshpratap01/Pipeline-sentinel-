@@ -1,4 +1,5 @@
 import 'server-only';
+import type { PrMetrics } from './types';
 
 // Storage for analyses and predictions.
 // Uses Upstash Redis (REST API) when its env vars are present, which is what
@@ -27,6 +28,8 @@ export interface Prediction {
   riskScore: number;
   status: 'Open' | 'Closed';
   createdAt: string;
+  /** Size facts the model scored; absent on records saved before they were stored. */
+  metrics?: PrMetrics;
 }
 
 const MAX_ITEMS = 50;

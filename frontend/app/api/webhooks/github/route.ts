@@ -123,6 +123,13 @@ async function handlePullRequest(prSummary: PullRequest, repo: Repo) {
     riskScore,
     status: 'Open',
     createdAt: new Date().toISOString(),
+    metrics: {
+      added: pr.additions ?? 0,
+      deleted: pr.deletions ?? 0,
+      files: pr.changed_files ?? 0,
+      commits: pr.commits,
+      comments: pr.comments,
+    },
   });
   console.log(`Saved prediction ${riskScore} for PR #${pr.number} (${repo.full_name}).`);
 }

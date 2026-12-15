@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: Pipeline Sentinel",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Buff Paper",
+        "canonical": "#f4efe3",
+        "cssVar": "--color-paper",
+        "tonalRamp": [
+          "#2c2a24",
+          "#4a463b",
+          "#6d6755",
+          "#958d76",
+          "#bab198",
+          "#d8cfb7",
+          "#ebe3d1",
+          "#f4efe3"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Buff",
+        "canonical": "#ebe3d1",
+        "cssVar": "--color-paper-deep",
+        "tonalRamp": [
+          "#2b2820",
+          "#4a4536",
+          "#6c6450",
+          "#93896d",
+          "#b8ad8f",
+          "#d6ccb2",
+          "#ebe3d1",
+          "#f7f3e9"
+        ]
+      },
+      "strip": {
+        "role": "neutral",
+        "displayName": "Strip Stock",
+        "canonical": "#f1e7cd",
+        "cssVar": "--color-strip",
+        "tonalRamp": [
+          "#2d291d",
+          "#4c4531",
+          "#6f654a",
+          "#978a66",
+          "#bdb08a",
+          "#dbcfab",
+          "#f1e7cd",
+          "#f9f4e6"
+        ]
+      },
+      "strip-edge": {
+        "role": "neutral",
+        "displayName": "Strip Edge",
+        "canonical": "#d9cdaf",
+        "cssVar": "--color-strip-edge",
+        "tonalRamp": [
+          "#29251b",
+          "#46402f",
+          "#675e47",
+          "#8c8163",
+          "#b2a684",
+          "#d9cdaf",
+          "#ebe3cf",
+          "#f7f3e8"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#cbbf9f",
+        "cssVar": "--color-rule",
+        "tonalRamp": [
+          "#28241a",
+          "#443e2d",
+          "#645b43",
+          "#887d5f",
+          "#ab9f7e",
+          "#cbbf9f",
+          "#e3dac4",
+          "#f5f1e6"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Press Ink",
+        "canonical": "#16171a",
+        "cssVar": "--color-ink",
+        "tonalRamp": [
+          "#16171a",
+          "#2b2c30",
+          "#44454a",
+          "#5f6066",
+          "#7e7f85",
+          "#a0a1a6",
+          "#c6c7ca",
+          "#ebebec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a4840",
+        "cssVar": "--color-ink-soft",
+        "tonalRamp": [
+          "#1e1d19",
+          "#33312b",
+          "#4a4840",
+          "#65625a",
+          "#838078",
+          "#a3a19a",
+          "#c7c5bf",
+          "#ebeae6"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#6b6757",
+        "cssVar": "--color-ink-faint",
+        "tonalRamp": [
+          "#201f19",
+          "#36342b",
+          "#4f4c40",
+          "#6b6757",
+          "#8a8674",
+          "#aaa695",
+          "#cbc8bb",
+          "#ecebe4"
+        ]
+      },
+      "rack": {
+        "role": "primary",
+        "displayName": "Charcoal Rack",
+        "canonical": "#23272b",
+        "cssVar": "--color-rack",
+        "tonalRamp": [
+          "#121416",
+          "#1a1d20",
+          "#23272b",
+          "#2d3237",
+          "#3c4248",
+          "#5f666d",
+          "#949aa0",
+          "#d5d8db"
+        ]
+      },
+      "rack-raised": {
+        "role": "neutral",
+        "displayName": "Raised Rack",
+        "canonical": "#2d3237",
+        "cssVar": "--color-rack-raised",
+        "tonalRamp": [
+          "#121416",
+          "#1a1d20",
+          "#23272b",
+          "#2d3237",
+          "#3c4248",
+          "#5f666d",
+          "#949aa0",
+          "#d5d8db"
+        ]
+      },
+      "rack-line": {
+        "role": "neutral",
+        "displayName": "Rack Line",
+        "canonical": "#3c4248",
+        "cssVar": "--color-rack-line",
+        "tonalRamp": [
+          "#121416",
+          "#1a1d20",
+          "#23272b",
+          "#2d3237",
+          "#3c4248",
+          "#5f666d",
+          "#949aa0",
+          "#d5d8db"
+        ]
+      },
+      "rack-text": {
+        "role": "neutral",
+        "displayName": "Rack Text",
+        "canonical": "#e9e3d3",
+        "cssVar": "--color-rack-text",
+        "tonalRamp": [
+          "#2a2720",
+          "#474236",
+          "#696251",
+          "#8e8670",
+          "#b3ab94",
+          "#d2cbb7",
+          "#e9e3d3",
+          "#f6f3ea"
+        ]
+      },
+      "rack-soft": {
+        "role": "neutral",
+        "displayName": "Rack Soft",
+        "canonical": "#b3ad9c",
+        "cssVar": "--color-rack-soft",
+        "tonalRamp": [
+          "#25231d",
+          "#3f3c32",
+          "#5c584b",
+          "#7d7867",
+          "#9b9583",
+          "#b3ad9c",
+          "#d3cec1",
+          "#eeece5"
+        ]
+      },
+      "risk-low": {
+        "role": "tertiary",
+        "displayName": "Holder Green",
+        "canonical": "#3e8e5a",
+        "cssVar": "--color-low",
+        "tonalRamp": [
+          "#10291a",
+          "#1a432b",
+          "#265f3d",
+          "#3e8e5a",
+          "#5fab78",
+          "#8dc79f",
+          "#bfe0c8",
+          "#eaf5ed"
+        ]
+      },
+      "risk-mid": {
+        "role": "tertiary",
+        "displayName": "Holder Amber",
+        "canonical": "#d99a1e",
+        "cssVar": "--color-mid",
+        "tonalRamp": [
+          "#36260a",
+          "#573d10",
+          "#7f5913",
+          "#ab7816",
+          "#d99a1e",
+          "#e8b85c",
+          "#f3d69e",
+          "#fbf0da"
+        ]
+      },
+      "risk-high": {
+        "role": "tertiary",
+        "displayName": "Holder Red",
+        "canonical": "#c8372d",
+        "cssVar": "--color-high",
+        "tonalRamp": [
+          "#3a0f0c",
+          "#5e1914",
+          "#7a1f18",
+          "#a32b22",
+          "#c8372d",
+          "#dd6c63",
+          "#efa9a3",
+          "#f6e2dc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only; Archivo at wdth 125, balanced wrap. Applied via the .display class."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and the dashboard repository name; wdth 125."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Run-line stations, connect steps, rack titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Subcopy, detail text, spec sheet; 38-70ch measures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase strip field labels, stamp words, detail section heads, chips."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Callsign numbers and stamped percentages; tabular JetBrains Mono."
+      },
+      "data-small": {
+        "displayName": "Data Small",
+        "purpose": "Metrics, station names, URLs, job logs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rack-bay",
+        "value": "0 18px 40px -24px rgb(22 23 26 / 0.55), 0 2px 6px -2px rgb(22 23 26 / 0.35)",
+        "purpose": "Every rack and the closing panel; makes the charcoal bay sit on the paper."
+      },
+      {
+        "name": "pulled-strip",
+        "value": "-10px 10px 22px -14px rgb(0 0 0 / 0.7)",
+        "purpose": "Only on a holder whose strip is selected (pulled out)."
+      },
+      {
+        "name": "primary-press",
+        "value": "0 8px 18px -10px rgb(22 23 26 / 0.7)",
+        "purpose": "The landing page's primary demo button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The strip pull and detail unfold; the system's only easing."
+      },
+      {
+        "name": "strip-pull",
+        "value": "transform 420ms, box-shadow 420ms; translateX(6px) below 640px, translateX(14px) from 640px",
+        "purpose": "A selected strip slides out of the rack."
+      },
+      {
+        "name": "detail-unfold",
+        "value": "grid-template-rows 0fr -> 1fr over 420ms",
+        "purpose": "The detail panel opens beneath a pulled strip."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none on .holder and .unfold",
+        "purpose": "prefers-reduced-motion removes both transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled main action with a trailing arrow; used for Try the live demo.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Try the live demo <svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h11.5M11 5.5 15.5 10 11 14.5\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--color-ink, #16171a); color: var(--color-strip, #f1e7cd); padding: 12px 20px; border-radius: 6px; font-family: var(--font-sans, Archivo, sans-serif); font-weight: 600; text-decoration: none; box-shadow: 0 8px 18px -10px rgb(22 23 26 / 0.7); } .ds-btn-primary svg { transition: transform 300ms; } .ds-btn-primary:hover { background: #2b2c30; } .ds-btn-primary:hover svg { transform: translateX(2px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink, #16171a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "1px ink outline on paper; used for Log in with GitHub and Back to home.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Log in with GitHub</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--color-ink, #16171a); border: 1px solid var(--color-ink, #16171a); padding: 12px 20px; border-radius: 6px; font-family: var(--font-sans, Archivo, sans-serif); font-weight: 600; text-decoration: none; } .ds-btn-secondary:hover { background: var(--color-paper-deep, #ebe3d1); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink, #16171a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Input",
+      "kind": "input",
+      "refersTo": "input-filter",
+      "description": "Repository filter on the dashboard rail.",
+      "html": "<input class=\"ds-input-filter\" placeholder=\"Filter by name\" />",
+      "css": ".ds-input-filter { width: 100%; background: var(--color-strip, #f1e7cd); color: var(--color-ink, #16171a); border: 1px solid var(--color-rule, #cbbf9f); border-radius: 6px; padding: 8px 12px; font-family: var(--font-sans, Archivo, sans-serif); font-size: 0.9rem; } .ds-input-filter::placeholder { color: var(--color-ink-faint, #6b6757); } .ds-input-filter:focus { outline: none; border-color: var(--color-ink, #16171a); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Shield mark and wide wordmark, text links with deep-buff hover, outlined Log in.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.6 4.2 5.4v5.9c0 4.9 3.2 8.6 7.8 10.1 4.6-1.5 7.8-5.2 7.8-10.1V5.4L12 2.6Z\"/><path d=\"M8 9.2h8M8 12.4h8M9.4 15.6h5.2\"/></svg><span>Pipeline Sentinel</span></a><nav class=\"ds-nav-links\"><a href=\"#\">How it works</a><a href=\"#\">Source</a><a class=\"ds-nav-login\" href=\"#\">Log in</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; color: var(--color-ink, #16171a); font-family: var(--font-sans, Archivo, sans-serif); } .ds-nav-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; } .ds-nav-brand span { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; font-variation-settings: 'wdth' 112; } .ds-nav-links { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; } .ds-nav-links a { color: inherit; text-decoration: none; padding: 8px 12px; border-radius: 6px; } .ds-nav-links a:hover { background: var(--color-paper-deep, #ebe3d1); } .ds-nav-links a.ds-nav-login { border: 1px solid var(--color-ink, #16171a); padding: 8px 14px; font-weight: 600; } .ds-nav-links a.ds-nav-login:hover { background: var(--color-ink, #16171a); color: var(--color-strip, #f1e7cd); } .ds-nav a:focus-visible { outline: 2px solid var(--color-ink, #16171a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Outlined uppercase tag for Demo board, Sample data, Private.",
+      "html": "<span class=\"ds-chip\">Demo board</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid var(--color-ink, #16171a); border-radius: 3px; padding: 2px 6px; font-family: var(--font-sans, Archivo, sans-serif); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ink, #16171a); }"
+    },
+    {
+      "name": "Flight Strip in Rack",
+      "kind": "custom",
+      "refersTo": "strip",
+      "description": "Signature component: a buff strip in a risk-coloured holder inside the charcoal rack; selecting it slides it out.",
+      "html": "<div class=\"ds-rack\"><div class=\"ds-holder\" style=\"--holder: var(--color-high, #c8372d)\"><button class=\"ds-strip\" type=\"button\"><span class=\"ds-strip-call\"><span class=\"ds-strip-label\">PR</span><span class=\"ds-strip-num\">#142</span><span class=\"ds-strip-sub\">payments-api</span></span><span class=\"ds-strip-change\"><span class=\"ds-strip-title\">Rewrite retry queue</span><span class=\"ds-strip-metrics\">+640 −120 · 18 files</span></span><span class=\"ds-strip-age\">2 hr. ago</span><span class=\"ds-strip-stampcell\"><span class=\"ds-stamp\" style=\"border-color: var(--color-high, #c8372d)\"><span class=\"ds-stamp-fig\">78.2%</span><span class=\"ds-stamp-word\" style=\"color: var(--color-high, #c8372d)\">High risk</span></span></span></button></div></div>",
+      "css": ".ds-rack { background: var(--color-rack, #23272b); color: var(--color-rack-text, #e9e3d3); border-radius: 10px; padding: 16px; box-shadow: 0 18px 40px -24px rgb(22 23 26 / 0.55), 0 2px 6px -2px rgb(22 23 26 / 0.35); } .ds-holder { border-radius: 4px; padding: 3px; background: var(--holder, #3c4248); transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-holder:hover, .ds-holder:focus-within { transform: translateX(14px); box-shadow: -10px 10px 22px -14px rgb(0 0 0 / 0.7); } .ds-strip { display: grid; grid-template-columns: 6.5rem 1fr 5.5rem 7rem; width: 100%; text-align: left; background: var(--color-strip, #f1e7cd); color: var(--color-ink, #16171a); border: 0; border-radius: 2px; padding: 0; cursor: pointer; font-family: var(--font-sans, Archivo, sans-serif); } .ds-strip:focus-visible { outline: 2px solid var(--color-rack-text, #e9e3d3); outline-offset: 3px; } .ds-strip > span + span { border-left: 1px solid var(--color-strip-edge, #d9cdaf); } .ds-strip-call, .ds-strip-change { display: flex; flex-direction: column; justify-content: center; padding: 10px 12px; min-width: 0; } .ds-strip-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-ink-faint, #6b6757); } .ds-strip-num { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-strip-sub { font-size: 0.72rem; color: var(--color-ink-soft, #4a4840); } .ds-strip-title { font-size: 0.95rem; font-weight: 600; } .ds-strip-metrics { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.74rem; color: var(--color-ink-soft, #4a4840); font-variant-numeric: tabular-nums; } .ds-strip-age { display: flex; align-items: center; padding: 0 12px; font-size: 0.8rem; color: var(--color-ink-soft, #4a4840); } .ds-strip-stampcell { display: flex; align-items: center; justify-content: center; padding: 8px 10px; } .ds-stamp { display: flex; flex-direction: column; align-items: center; width: 100%; border: 2px solid; border-radius: 3px; padding: 4px 6px; line-height: 1; } .ds-stamp-fig { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 1.02rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-stamp-word { margin-top: 4px; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; } @media (prefers-reduced-motion: reduce) { .ds-holder { transition: none; } }"
+    },
+    {
+      "name": "Run Detail Panel",
+      "kind": "card",
+      "refersTo": "log-well",
+      "description": "AI explanation on buff stock beside the raw job log on charcoal, joined by a 1px rack-line gap.",
+      "html": "<div class=\"ds-detail\"><div class=\"ds-detail-read\"><h4>Root cause</h4><p>jest could not resolve the module ../utils/currency after a rename.</p><h4>Suggested fix</h4><p>Update the import in src/services/refund.ts.</p></div><div class=\"ds-detail-log\"><div class=\"ds-detail-loghead\"><span>Job log · run 7781234501</span><span>last lines</span></div><pre>FAIL src/services/refund.test.ts\nCannot find module '../utils/currency'</pre></div></div>",
+      "css": ".ds-detail { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1px; background: var(--color-rack-line, #3c4248); border-radius: 4px; overflow: hidden; font-family: var(--font-sans, Archivo, sans-serif); } .ds-detail-read { background: var(--color-strip, #f1e7cd); color: var(--color-ink, #16171a); padding: 16px 20px; } .ds-detail-read h4 { margin: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ink-faint, #6b6757); } .ds-detail-read p { margin: 4px 0 16px; font-size: 0.95rem; line-height: 1.625; } .ds-detail-log { background: #1a1d20; min-width: 0; } .ds-detail-loghead { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-rack-line, #3c4248); padding: 8px 16px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-rack-soft, #b3ad9c); } .ds-detail-log pre { margin: 0; padding: 12px 16px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.76rem; line-height: 1.625; color: var(--color-rack-text, #e9e3d3); overflow: auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Flight Strip Board",
+    "overview": "Every pull request and every failed CI run is a printed strip of buff card stock slotted into a charcoal rack, the way a controller's flight progress strips sit in their bay. The strip's coloured holder is the risk band; nothing else on the page carries colour. The product is shown working as a strip bay with real demo data, never pictured as a glowing dashboard screenshot.\n\nThe world is two inks on paper: near-black ink on warm buff stock, with the charcoal rack as the only dark surface. Information lives in a strict ruled grid of fields: a callsign-style number, a title with measured metrics, an age, and a stamped risk box. Numbers are set in tabular monospace so columns of figures line up like a printed form. Display type is Archivo pushed to its wide axis; running text is Archivo at normal width.\n\nOne interaction defines the system: strips are buttons, and selecting one slides it out of the rack and unfolds its detail beneath, with the AI explanation on buff stock beside the raw evidence on charcoal. Strips slide horizontally with an exponential ease-out; nothing else is meant to animate.",
+    "keyCharacteristics": [
+      "Buff paper page, charcoal rack, buff strips: two inks, one dark carrier surface.",
+      "Green, amber and red appear only as holders, stamps and the band legend, and mean risk band only.",
+      "Ruled field grid on every strip, hairline dividers in the strip-edge tone.",
+      "Archivo wide (wdth 125) for display, normal width for text; JetBrains Mono for data only, always tabular.",
+      "Signature motion: the selected strip slides out 6px (phones) / 14px (≥640px) over 420ms on an expo ease-out while its detail unfolds."
+    ],
+    "rules": [
+      {
+        "name": "The Holder Means Risk Rule",
+        "body": "Green, amber and red are holder, stamp and legend colours that encode the risk band and nothing else. A surface that is not reporting risk or failure never takes a signal colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Inks Rule",
+        "body": "Every surface is ink on buff or rack-text on charcoal. No third hue, no gradients, no tinted cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "JetBrains Mono sets numbers, identifiers, URLs, commands and logs, always with tabular numerals. It never sets prose or headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide For Display Rule",
+        "body": "The wdth axis goes to 125 for display and headline sizes and 112 for the wordmark; everything at text size stays at 100.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Lift Is The Pull Rule",
+        "body": "Strips are flat in the rack; a strip gains a shadow only while it is pulled out.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show the product as working strips with real sample data inside a charcoal rack.",
+      "Do colour a holder and its stamp by risk band: green ≤ 40%, amber 40–70%, red > 70% and every failed run.",
+      "Do set every figure, identifier and log line in JetBrains Mono with tabular numerals.",
+      "Do keep the AI explanation on buff stock directly beside the raw evidence on charcoal.",
+      "Do separate strip fields with 1px strip-edge hairlines and keep the 6.5rem / 1fr / 5.5rem / 7rem field grid at ≥640px.",
+      "Do animate only the strip pull and its unfold (420ms, cubic-bezier(0.16, 1, 0.3, 1)), and drop both under reduced motion."
+    ],
+    "donts": [
+      "Don't use green, amber or red for anything that is not a risk band or a failure.",
+      "Don't introduce a third ink, gradients or tinted cards; surfaces are buff or charcoal.",
+      "Don't use a dark hero with a glowing dashboard screenshot and a row of feature cards.",
+      "Don't set prose or headings in the monospace.",
+      "Don't give resting strips a shadow; only a pulled strip lifts."
+    ]
+  }
+}
